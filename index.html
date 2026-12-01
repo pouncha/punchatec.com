@@ -213,6 +213,13 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdro
 .contact-card span{color:var(--muted);font-size:.92rem;word-break:break-word}
 
 
+.job{display:grid;gap:22px}
+@media(min-width:900px){.job{grid-template-columns:1fr 1.25fr;align-items:start}}
+.job .card h3{margin:.2rem 0 .6rem}
+.job .card ul{margin:.8rem 0 0;padding-left:1.1rem;display:grid;gap:6px}
+.job .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.job .meta span{font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid rgba(34,211,238,.45);color:#cfe3ff}
+.job .form-box{margin-top:0}
 /* Formulaire */
 .form-box{margin-top:28px;padding:32px 24px;border-radius:22px;background:rgba(10,20,45,.72);border:1px solid rgba(34,211,238,.22);box-shadow:0 0 40px rgba(30,155,255,.12);backdrop-filter:blur(6px)}
 @media(min-width:760px){.form-box{padding:40px}}
@@ -365,6 +372,7 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
       <li><a href="#mikrotik">MikroTik</a></li>
       <li><a href="#wifigest">WifiGest</a></li>
       <li><a href="#pourquoi">Pourquoi nous</a></li>
+      <li><a href="#recrutement">Recrutement</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a class="btn btn-blue" href="#devis">Demander un devis</a></li>
     </ul>
@@ -377,6 +385,7 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
     <a href="#mikrotik">MikroTik</a>
     <a href="#wifigest">WifiGest</a>
     <a href="#pourquoi">Pourquoi nous</a>
+    <a href="#recrutement">Recrutement</a>
     <a href="#contact">Contact</a>
     <a href="#devis" style="color:var(--blue)">Demander un devis</a>
   </nav>
@@ -625,6 +634,49 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
   </div>
 </section>
 
+<!-- RECRUTEMENT -->
+<section id="recrutement">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow">Recrutement</span>
+      <h2>Rejoignez PUNCHA TEC</h2>
+    </div>
+    <div class="job">
+      <div class="card">
+        <span class="badge">Offre en cours</span>
+        <h3>Chef de projet informatique / Développeur web expérimenté</h3>
+        <p>Pour une mission de développement d'applications web de gestion, sous réserve d'obtention du marché.</p>
+        <ul>
+          <li>Formation en informatique ou génie logiciel</li>
+          <li>Expérience confirmée en développement d'applications web</li>
+          <li>Bases de données, sécurité et mise en ligne</li>
+        </ul>
+        <div class="meta"><span>Niamey</span><span>Mission</span><span>Candidature avant le 3 décembre</span></div>
+      </div>
+      <form class="form-box" id="job-form" novalidate>
+        <h3>Postuler</h3>
+        <p class="sub">Remplissez ce formulaire, puis joignez votre CV à l'e-mail ou envoyez-le dans la conversation WhatsApp.</p>
+        <div class="fgrid">
+          <div class="field"><label for="j-nom">Nom et prénom <i>*</i></label><input id="j-nom" autocomplete="name" placeholder="Votre nom" required></div>
+          <div class="field"><label for="j-tel">Téléphone / WhatsApp <i>*</i></label><input id="j-tel" type="tel" autocomplete="tel" placeholder="+227 ..." required></div>
+          <div class="field"><label for="j-mail">E-mail</label><input id="j-mail" type="email" autocomplete="email" placeholder="Facultatif"></div>
+          <div class="field"><label for="j-exp">Années d'expérience</label><input id="j-exp" inputmode="numeric" placeholder="Ex. 5"></div>
+          <div class="field full"><label for="j-lien">Lien vers votre CV ou profil LinkedIn</label><input id="j-lien" type="url" placeholder="Facultatif"></div>
+          <div class="field full"><label for="j-msg">Présentez-vous en quelques lignes <i>*</i></label><textarea id="j-msg" placeholder="Votre parcours, vos principaux projets" required></textarea></div>
+        </div>
+        <div class="form-msg" id="j-err" role="alert"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-wa" data-via="wa">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
+            Postuler sur WhatsApp</button>
+          <button type="submit" class="btn btn-ghost" data-via="mail">Postuler par e-mail</button>
+        </div>
+        <p class="form-note">Vos informations servent uniquement à étudier votre candidature.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section id="contact" style="padding-top:0">
   <div class="wrap">
@@ -770,6 +822,24 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
     var t='Bonjour PUNCHA TEC,\n\n'+v('f-msg')+'\n\nService : '+v('f-serv')+'\nNom : '+v('f-nom')+(v('f-soc')?'\nSociété : '+v('f-soc'):'')+'\nTéléphone : '+v('f-tel')+(v('f-mail')?'\nE-mail : '+v('f-mail'):'');
     if(via==='mail'){location.href='mailto:info@punchatec.com?subject='+encodeURIComponent('Demande : '+v('f-serv'))+'&body='+encodeURIComponent(t);}
     else{window.open('https://wa.me/22796373838?text='+encodeURIComponent(t),'_blank','noopener');}
+  });
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('job-form');if(!f)return;var via='wa';
+  f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.getAttribute('data-via');});});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true;
+    ['j-nom','j-tel','j-msg'].forEach(function(id){var el=document.getElementById(id);var bad=!el.value.trim();el.parentNode.classList.toggle('err',bad);if(bad)ok=false;});
+    var err=document.getElementById('j-err');
+    if(!ok){err.textContent='Merci de remplir les champs marqués *.';return;}
+    err.textContent='';
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var poste='Chef de projet informatique / Développeur web';
+    var t='Bonjour PUNCHA TEC,\n\nJe souhaite postuler au poste : '+poste+'.\n\n'+v('j-msg')+'\n\nNom : '+v('j-nom')+'\nTéléphone : '+v('j-tel')+(v('j-mail')?'\nE-mail : '+v('j-mail'):'')+(v('j-exp')?'\nExpérience : '+v('j-exp')+' ans':'')+(v('j-lien')?'\nCV / profil : '+v('j-lien'):'');
+    if(via==='mail'){location.href='mailto:info@punchatec.com?subject='+encodeURIComponent('Candidature : '+poste)+'&body='+encodeURIComponent(t+'\n\n(CV en pièce jointe)');}
+    else{window.open('https://wa.me/22796373838?text='+encodeURIComponent(t+'\n\nJe vous envoie mon CV ici.'),'_blank','noopener');}
   });
 })();
 </script>
