@@ -655,7 +655,7 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
       </div>
       <form class="form-box" id="job-form" novalidate>
         <h3>Postuler</h3>
-        <p class="sub">Remplissez ce formulaire, puis joignez votre CV à l'e-mail ou envoyez-le dans la conversation WhatsApp.</p>
+        <p class="sub">Remplissez ce formulaire : un e-mail s'ouvre, joignez-y votre <b>CV</b> et votre <b>lettre de motivation</b>, puis envoyez-le à info@punchatec.com.</p>
         <div class="fgrid">
           <div class="field"><label for="j-nom">Nom et prénom <i>*</i></label><input id="j-nom" autocomplete="name" placeholder="Votre nom" required></div>
           <div class="field"><label for="j-tel">Téléphone / WhatsApp <i>*</i></label><input id="j-tel" type="tel" autocomplete="tel" placeholder="+227 ..." required></div>
@@ -666,10 +666,7 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
         </div>
         <div class="form-msg" id="j-err" role="alert"></div>
         <div class="form-actions">
-          <button type="submit" class="btn btn-wa" data-via="wa">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>
-            Postuler sur WhatsApp</button>
-          <button type="submit" class="btn btn-ghost" data-via="mail">Postuler par e-mail</button>
+          <button type="submit" class="btn btn-blue" data-via="mail">Postuler par e-mail</button>
         </div>
         <p class="form-note">Vos informations servent uniquement à étudier votre candidature.</p>
       </form>
@@ -827,7 +824,7 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
 </script>
 <script>
 (function(){
-  var f=document.getElementById('job-form');if(!f)return;var via='wa';
+  var f=document.getElementById('job-form');if(!f)return;var via='mail';
   f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.getAttribute('data-via');});});
   f.addEventListener('submit',function(e){
     e.preventDefault();var ok=true;
@@ -838,7 +835,7 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
     var v=function(id){return document.getElementById(id).value.trim();};
     var poste='Chef de projet informatique / Développeur web';
     var t='Bonjour PUNCHA TEC,\n\nJe souhaite postuler au poste : '+poste+'.\n\n'+v('j-msg')+'\n\nNom : '+v('j-nom')+'\nTéléphone : '+v('j-tel')+(v('j-mail')?'\nE-mail : '+v('j-mail'):'')+(v('j-exp')?'\nExpérience : '+v('j-exp')+' ans':'')+(v('j-lien')?'\nCV / profil : '+v('j-lien'):'');
-    if(via==='mail'){location.href='mailto:info@punchatec.com?subject='+encodeURIComponent('Candidature : '+poste)+'&body='+encodeURIComponent(t+'\n\n(CV en pièce jointe)');}
+    if(via==='mail'){location.href='mailto:info@punchatec.com?subject='+encodeURIComponent('Candidature : '+poste)+'&body='+encodeURIComponent(t+'\n\n(CV et lettre de motivation en pièces jointes)');}
     else{window.open('https://wa.me/22796373838?text='+encodeURIComponent(t+'\n\nJe vous envoie mon CV ici.'),'_blank','noopener');}
   });
 })();
