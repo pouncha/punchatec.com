@@ -232,6 +232,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdro
 .job .meta span{font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid rgba(34,211,238,.45);color:#cfe3ff}
 .job .form-box{margin-top:0}
 .jobs{display:grid;gap:22px}
+.field input[type=file]{padding:9px 10px;cursor:pointer}
+.field input[type=file]::file-selector-button{font:inherit;font-weight:700;color:#0B1220;background:#22d3ee;border:0;border-radius:8px;padding:7px 14px;margin-right:12px;cursor:pointer}
 /* Formulaire */
 .form-box{margin-top:28px;padding:32px 24px;border-radius:22px;background:rgba(10,20,45,.72);border:1px solid rgba(34,211,238,.22);box-shadow:0 0 40px rgba(30,155,255,.12);backdrop-filter:blur(6px)}
 @media(min-width:760px){.form-box{padding:40px}}
@@ -793,7 +795,7 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
       </div>
       <form class="form-box" id="job-form" novalidate>
         <h3>Postuler</h3>
-        <p class="sub">Remplissez ce formulaire puis envoyez-le par e-mail à info@punchatec.com ou sur WhatsApp au +227 96 37 38 38, avec votre <b>CV</b> et votre <b>lettre de motivation</b>.</p>
+        <p class="sub">Remplissez ce formulaire et joignez votre <b>CV</b> : il nous parvient directement. Vous pouvez aussi l'envoyer sur WhatsApp au +227 96 37 38 38.</p>
         <div class="fgrid">
           <div class="field full"><label for="j-poste">Poste <i>*</i></label><select id="j-poste"><option>Technicien réseau</option><option>Candidature spontanée</option></select></div>
           <div class="field"><label for="j-nom">Nom et prénom <i>*</i></label><input id="j-nom" autocomplete="name" placeholder="Votre nom" required></div>
@@ -801,12 +803,14 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
           <div class="field"><label for="j-mail">E-mail</label><input id="j-mail" type="email" autocomplete="email" placeholder="Facultatif"></div>
           <div class="field"><label for="j-exp">Années d'expérience</label><input id="j-exp" inputmode="numeric" placeholder="Ex. 5"></div>
           <div class="field full"><label for="j-lien">Lien vers votre CV ou profil LinkedIn</label><input id="j-lien" type="url" placeholder="Facultatif"></div>
+          <div class="field full"><label for="j-cv">Votre CV (PDF, Word ou photo, 5 Mo max.) <i>*</i></label><input id="j-cv" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></div>
+          <div class="field full" style="position:absolute;left:-9999px" aria-hidden="true"><label for="j-site">Site</label><input id="j-site" tabindex="-1" autocomplete="off"></div>
           <div class="field full"><label for="j-msg">Présentez-vous en quelques lignes <i>*</i></label><textarea id="j-msg" placeholder="Votre parcours, vos principaux projets" required></textarea></div>
         </div>
         <div class="form-msg" id="j-err" role="alert"></div>
         <div class="form-actions">
-          <button type="submit" class="btn btn-blue" data-via="mail">Postuler par e-mail</button>
-          <button type="submit" class="btn btn-ghost" data-via="wa">Postuler sur WhatsApp</button>
+          <button type="submit" class="btn btn-blue" id="j-envoi">Envoyer ma candidature</button>
+          <a class="btn btn-ghost" href="https://wa.me/22796373838?text=Bonjour%20PUNCHA%20TEC%2C%20je%20souhaite%20postuler.%20Voici%20mon%20CV." target="_blank" rel="noopener">Envoyer sur WhatsApp</a>
         </div>
         <p class="form-note">Vos informations servent uniquement à étudier votre candidature.</p>
       </form>
@@ -969,19 +973,31 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
 </script>
 <script>
 (function(){
-  var f=document.getElementById('job-form');if(!f)return;var via='mail';
-  f.querySelectorAll('button[data-via]').forEach(function(b){b.addEventListener('click',function(){via=b.getAttribute('data-via');});});
+  var f=document.getElementById('job-form');if(!f)return;
+  var btn=document.getElementById('j-envoi'),err=document.getElementById('j-err');
+  var v=function(id){return document.getElementById(id).value.trim();};
+  var msg=function(t,ok){err.textContent=t;err.style.color=ok?'#34d399':'';};
   f.addEventListener('submit',function(e){
     e.preventDefault();var ok=true;
-    ['j-nom','j-tel','j-msg'].forEach(function(id){var el=document.getElementById(id);var bad=!el.value.trim();el.parentNode.classList.toggle('err',bad);if(bad)ok=false;});
-    var err=document.getElementById('j-err');
-    if(!ok){err.textContent='Merci de remplir les champs marqués *.';return;}
-    err.textContent='';
-    var v=function(id){return document.getElementById(id).value.trim();};
-    var poste=v('j-poste');
-    var t='Bonjour PUNCHA TEC,\n\nJe vous adresse ma candidature'+(poste==='Candidature spontanée'?' spontanée':' pour le poste de '+poste)+'.\n\n'+v('j-msg')+'\n\nNom : '+v('j-nom')+'\nTéléphone : '+v('j-tel')+(v('j-mail')?'\nE-mail : '+v('j-mail'):'')+(v('j-exp')?'\nExpérience : '+v('j-exp')+' ans':'')+(v('j-lien')?'\nCV / profil : '+v('j-lien'):'');
-    if(via==='mail'){location.href='mailto:info@punchatec.com?subject='+encodeURIComponent('Candidature : '+poste)+'&body='+encodeURIComponent(t+'\n\n(CV et lettre de motivation en pièces jointes)');}
-    else{window.open('https://wa.me/22796373838?text='+encodeURIComponent(t+'\n\nJe vous envoie mon CV ici.'),'_blank','noopener');}
+    ['j-nom','j-tel','j-msg','j-cv'].forEach(function(id){var el=document.getElementById(id);var bad=!el.value.trim();el.parentNode.classList.toggle('err',bad);if(bad)ok=false;});
+    if(!ok){msg('Merci de remplir les champs marqués * et de joindre votre CV.');return;}
+    var file=document.getElementById('j-cv').files[0];
+    if(file.size>5*1024*1024){msg('Le CV doit faire moins de 5 Mo.');return;}
+    var types={pdf:'application/pdf',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png'};
+    var type=types[(file.name.split('.').pop()||'').toLowerCase()];
+    if(!type){msg('Format accepté : PDF, Word ou photo (JPG, PNG).');return;}
+    btn.disabled=true;btn.textContent='Envoi en cours…';msg('');
+    var r=new FileReader();
+    r.onload=function(){
+      var data={poste:v('j-poste'),nom:v('j-nom'),tel:v('j-tel'),email:v('j-mail'),experience:v('j-exp'),lien:v('j-lien'),message:v('j-msg'),site:v('j-site'),
+        cv:{nom:file.name,type:type,base64:String(r.result).split(',')[1]}};
+      fetch('https://espace.punchatec.com/gestion/candidature',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(x){return x.json().catch(function(){return {};}).then(function(j){if(!x.ok)throw new Error(j.erreur||'');return j;});})
+      .then(function(){f.reset();msg('Merci ! Votre candidature a bien été envoyée. Nous vous contacterons si votre profil est retenu.',true);})
+      .catch(function(e){msg((e.message||'L’envoi n’a pas marché.')+' Vous pouvez aussi envoyer votre CV sur WhatsApp au +227 96 37 38 38.');})
+      .then(function(){btn.disabled=false;btn.textContent='Envoyer ma candidature';});
+    };
+    r.readAsDataURL(file);
   });
 })();
 </script>
