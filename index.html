@@ -231,6 +231,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdro
 .job .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .job .meta span{font-size:.8rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid rgba(34,211,238,.45);color:#cfe3ff}
 .job .form-box{margin-top:0}
+.jobs{display:grid;gap:22px}
 /* Formulaire */
 .form-box{margin-top:28px;padding:32px 24px;border-radius:22px;background:rgba(10,20,45,.72);border:1px solid rgba(34,211,238,.22);box-shadow:0 0 40px rgba(30,155,255,.12);backdrop-filter:blur(6px)}
 @media(min-width:760px){.form-box{padding:40px}}
@@ -765,6 +766,19 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
       <h2>Rejoignez PUNCHA TEC</h2>
     </div>
     <div class="job">
+      <div class="jobs">
+      <div class="card">
+        <span class="badge">Poste ouvert</span>
+        <h3>Technicien réseau (H/F)</h3>
+        <p>Vous installez et entretenez les connexions internet de nos clients : hotspots, liaisons satellite, routeurs et réseaux sans fil.</p>
+        <ul>
+          <li>Installer, câbler, configurer et tester les équipements chez les clients</li>
+          <li>Dépanner et entretenir le matériel, sur place et à distance</li>
+          <li>Formation en réseaux, télécoms ou informatique, 1 an d'expérience (stages acceptés)</li>
+          <li>Sérieux, ponctuel, à l'aise sur un toit ; français et zarma ou haoussa</li>
+        </ul>
+        <div class="meta"><span>Niamey</span><span>CDD 6 mois renouvelable</span><span>Dès que possible</span></div>
+      </div>
       <div class="card">
         <span class="badge">Candidatures spontanées</span>
         <h3>Techniciens réseaux, développeurs, commerciaux</h3>
@@ -776,10 +790,12 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
         </ul>
         <div class="meta"><span>Niamey</span><span>CDI, CDD ou missions</span><span>Toute l'année</span></div>
       </div>
+      </div>
       <form class="form-box" id="job-form" novalidate>
         <h3>Postuler</h3>
-        <p class="sub">Remplissez ce formulaire : un e-mail s'ouvre, joignez-y votre <b>CV</b> et votre <b>lettre de motivation</b>, puis envoyez-le à info@punchatec.com.</p>
+        <p class="sub">Remplissez ce formulaire puis envoyez-le par e-mail à info@punchatec.com ou sur WhatsApp au +227 96 37 38 38, avec votre <b>CV</b> et votre <b>lettre de motivation</b>.</p>
         <div class="fgrid">
+          <div class="field full"><label for="j-poste">Poste <i>*</i></label><select id="j-poste"><option>Technicien réseau</option><option>Candidature spontanée</option></select></div>
           <div class="field"><label for="j-nom">Nom et prénom <i>*</i></label><input id="j-nom" autocomplete="name" placeholder="Votre nom" required></div>
           <div class="field"><label for="j-tel">Téléphone / WhatsApp <i>*</i></label><input id="j-tel" type="tel" autocomplete="tel" placeholder="+227 ..." required></div>
           <div class="field"><label for="j-mail">E-mail</label><input id="j-mail" type="email" autocomplete="email" placeholder="Facultatif"></div>
@@ -790,6 +806,7 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
         <div class="form-msg" id="j-err" role="alert"></div>
         <div class="form-actions">
           <button type="submit" class="btn btn-blue" data-via="mail">Postuler par e-mail</button>
+          <button type="submit" class="btn btn-ghost" data-via="wa">Postuler sur WhatsApp</button>
         </div>
         <p class="form-note">Vos informations servent uniquement à étudier votre candidature.</p>
       </form>
@@ -961,8 +978,8 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
     if(!ok){err.textContent='Merci de remplir les champs marqués *.';return;}
     err.textContent='';
     var v=function(id){return document.getElementById(id).value.trim();};
-    var poste='Candidature spontanée';
-    var t='Bonjour PUNCHA TEC,\n\nJe vous adresse ma candidature spontanée.\n\n'+v('j-msg')+'\n\nNom : '+v('j-nom')+'\nTéléphone : '+v('j-tel')+(v('j-mail')?'\nE-mail : '+v('j-mail'):'')+(v('j-exp')?'\nExpérience : '+v('j-exp')+' ans':'')+(v('j-lien')?'\nCV / profil : '+v('j-lien'):'');
+    var poste=v('j-poste');
+    var t='Bonjour PUNCHA TEC,\n\nJe vous adresse ma candidature'+(poste==='Candidature spontanée'?' spontanée':' pour le poste de '+poste)+'.\n\n'+v('j-msg')+'\n\nNom : '+v('j-nom')+'\nTéléphone : '+v('j-tel')+(v('j-mail')?'\nE-mail : '+v('j-mail'):'')+(v('j-exp')?'\nExpérience : '+v('j-exp')+' ans':'')+(v('j-lien')?'\nCV / profil : '+v('j-lien'):'');
     if(via==='mail'){location.href='mailto:info@punchatec.com?subject='+encodeURIComponent('Candidature : '+poste)+'&body='+encodeURIComponent(t+'\n\n(CV et lettre de motivation en pièces jointes)');}
     else{window.open('https://wa.me/22796373838?text='+encodeURIComponent(t+'\n\nJe vous envoie mon CV ici.'),'_blank','noopener');}
   });
