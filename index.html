@@ -256,6 +256,22 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdro
 .form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
 .form-note{font-size:.82rem;color:rgba(255,255,255,.55);margin-top:12px}
 .form-msg{font-size:.9rem;color:#ff8a8a;min-height:1.2em;margin-top:10px}
+/* Devis en ligne */
+.dv-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 22px}
+.dv-tabs button{font:inherit;font-weight:700;font-size:.92rem;color:#cfe3ff;background:rgba(4,7,15,.6);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 10px;cursor:pointer;line-height:1.25}
+.dv-tabs button small{display:block;font-weight:500;font-size:.78rem;color:rgba(255,255,255,.6);margin-top:2px}
+.dv-tabs button[aria-selected=true]{background:rgba(34,211,238,.14);border-color:var(--cyan);color:#fff}
+.dv-packs{display:grid;gap:10px;margin-bottom:18px}
+@media(min-width:760px){.dv-packs{grid-template-columns:1fr 1fr}}
+.dv-pack{display:block;position:relative;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 14px 14px 44px;background:rgba(4,7,15,.55);cursor:pointer;color:#fff}
+.dv-pack input{position:absolute;left:15px;top:17px;accent-color:#22d3ee;width:18px;height:18px}
+.dv-pack b{display:block;font-size:.96rem}
+.dv-pack span{display:block;font-size:.82rem;color:rgba(255,255,255,.65);margin-top:3px}
+.dv-pack em{display:block;font-style:normal;font-weight:800;color:var(--cyan);margin-top:6px}
+.dv-pack:has(input:checked){border-color:var(--cyan);background:rgba(34,211,238,.1)}
+.dv-ok{display:none;text-align:center;padding:10px 0}
+.dv-ok h4{color:#fff;font-size:1.2rem;margin:0 0 6px}
+.dv-ok p{color:rgba(255,255,255,.75);margin:0 0 18px}
 
 /* Footer */
 footer{background:var(--navy);color:rgba(255,255,255,.75);font-size:.92rem;padding:56px 0 28px}
@@ -754,7 +770,54 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
         <a class="btn btn-wa" href="https://wa.me/22796373838?text=Bonjour%20PUNCHA%20TEC%2C%20je%20souhaite%20un%20devis%20pour%20" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
           Demander un devis sur WhatsApp</a>
+        <a class="btn btn-white" href="#devis-en-ligne">Devis en ligne</a>
         <a class="btn btn-ghost" href="mailto:info@punchatec.com?subject=Demande%20de%20devis%20PUNCHA%20TEC">Envoyer un e-mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEVIS EN LIGNE -->
+<section id="devis-en-ligne" style="padding-top:0">
+  <div class="wrap">
+    <div class="form-box" id="dv-box">
+      <h3>Devis en ligne</h3>
+      <p class="sub">Choisissez un pack et recevez votre devis PDF tout de suite, ou envoyez-nous votre liste de matériel : nous vous répondons avec un devis détaillé.</p>
+      <div class="dv-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-t="pack">Pack hotspot<small>devis immédiat</small></button>
+        <button type="button" role="tab" aria-selected="false" data-t="liste">Ma liste de matériel<small>devis sous 24 h</small></button>
+      </div>
+      <form id="dv-form" novalidate>
+        <div id="dv-p-pack">
+          <div class="dv-packs" id="dv-packs"><p class="sub" style="margin:0">Chargement des packs…</p></div>
+          <div class="fgrid"><div class="field"><label for="dv-qte">Nombre de points hotspot</label><input id="dv-qte" type="number" min="1" max="10" value="1" inputmode="numeric"></div></div>
+        </div>
+        <div id="dv-p-liste" hidden>
+          <div class="fgrid">
+            <div class="field full"><label for="dv-msg">Votre liste ou votre besoin</label><textarea id="dv-msg" placeholder="Ex. : 10 ordinateurs portables Core i5, 16 Go, SSD 512 Go&#10;2 imprimantes laser couleur&#10;1 onduleur 3 kVA"></textarea></div>
+            <div class="field full"><label for="dv-fic">Ou joignez votre demande de cotation (PDF, photo, Excel ou Word, 5 Mo max.)</label><input id="dv-fic" type="file" accept=".pdf,.jpg,.jpeg,.png,.xlsx,.docx"></div>
+          </div>
+        </div>
+        <div class="fgrid" style="margin-top:14px">
+          <div class="field"><label for="dv-nom">Nom ou société <i>*</i></label><input id="dv-nom" autocomplete="name" placeholder="Votre nom ou votre société" required></div>
+          <div class="field"><label for="dv-tel">Téléphone / WhatsApp <i>*</i></label><input id="dv-tel" type="tel" autocomplete="tel" placeholder="+227 ..." required></div>
+          <div class="field"><label for="dv-quartier">Quartier / ville</label><input id="dv-quartier" placeholder="Ex. Koira Kano, Niamey"></div>
+          <div class="field"><label for="dv-mail">E-mail</label><input id="dv-mail" type="email" autocomplete="email" placeholder="Facultatif"></div>
+          <div class="field full" style="position:absolute;left:-9999px" aria-hidden="true"><label for="dv-site">Site</label><input id="dv-site" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <div class="form-msg" id="dv-err" role="alert"></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-blue" id="dv-envoi">Recevoir mon devis PDF</button>
+        </div>
+        <p class="form-note" id="dv-note">Devis estimatif, confirmé par PUNCHA TEC après visite du site. Vos informations servent uniquement à vous répondre.</p>
+      </form>
+      <div class="dv-ok" id="dv-ok" role="status">
+        <h4 id="dv-ok-t">Votre devis est prêt</h4>
+        <p id="dv-ok-p"></p>
+        <div class="form-actions" style="justify-content:center">
+          <a class="btn btn-blue" id="dv-pdf" href="#" target="_blank" rel="noopener">Télécharger mon devis PDF</a>
+          <button type="button" class="btn btn-ghost" id="dv-autre">Faire un autre devis</button>
+        </div>
       </div>
     </div>
   </div>
@@ -998,6 +1061,49 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
     };
     r.readAsDataURL(file);
   });
+})();
+</script>
+<script>
+/* Devis en ligne : packs à prix fixe (devis PDF immédiat) ou liste de matériel (devis préparé puis validé). */
+(function(){
+  var API=window.DEVIS_API||'https://espace.punchatec.com/gestion', ORIGINE=API.replace(/\/gestion$/,'');
+  var f=document.getElementById('dv-form'); if(!f) return;
+  var mode='pack', $=function(i){return document.getElementById(i)};
+  var fcfa=function(n){return Number(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g,' ')+' F'};
+  function onglet(t){mode=t;
+    document.querySelectorAll('.dv-tabs button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+    $('dv-p-pack').hidden=t!=='pack'; $('dv-p-liste').hidden=t!=='liste';
+    $('dv-envoi').textContent=t==='pack'?'Recevoir mon devis PDF':'Envoyer ma demande de devis';
+    $('dv-note').textContent=t==='pack'?'Devis estimatif, confirmé par PUNCHA TEC après visite du site. Vos informations servent uniquement à vous répondre.':'Nous recherchons les meilleurs prix et vous envoyons votre devis PUNCHA TEC, en général sous 24 h ouvrées.';
+    $('dv-err').textContent='';}
+  document.querySelectorAll('.dv-tabs button').forEach(function(b){b.onclick=function(){onglet(b.dataset.t)}});
+  fetch(API+'/devis-en-ligne/offres').then(function(r){return r.json()}).then(function(d){
+    if(!d.actif||!d.offres.length){onglet('liste');document.querySelector('.dv-tabs').hidden=true;return;}
+    $('dv-packs').innerHTML=d.offres.map(function(o,i){var t=o.designation.replace(/^Pack hotspot complet : /,'');
+      return '<label class="dv-pack"><input type="radio" name="dv-ref" value="'+o.ref+'"'+(i?'':' checked')+'><b>'+t.replace(/ \+ installation$/,'')+'</b><span>Matériel + installation et configuration</span><em>'+fcfa(o.prix)+' TTC</em></label>';}).join('');
+  }).catch(function(){onglet('liste');document.querySelector('.dv-tabs').hidden=true;});
+  function lireFichier(file){return new Promise(function(ok,ko){if(!file)return ok(null);
+    if(file.size>5*1024*1024)return ko('Le fichier doit faire moins de 5 Mo.');
+    var r=new FileReader();r.onload=function(){ok({nom:file.name,type:file.type,base64:String(r.result).split(',')[1]})};r.onerror=function(){ko('Fichier illisible.')};r.readAsDataURL(file);});}
+  f.addEventListener('submit',function(e){e.preventDefault();
+    var err=$('dv-err'),btn=$('dv-envoi'),base={nom:$('dv-nom').value.trim(),tel:$('dv-tel').value.trim(),quartier:$('dv-quartier').value.trim(),email:$('dv-mail').value.trim(),site:$('dv-site').value};
+    err.textContent='';
+    if(!base.nom||base.tel.replace(/\D/g,'').length<8){err.textContent='Indiquez votre nom et un numéro de téléphone valide.';return;}
+    var envoi;
+    if(mode==='pack'){var c=f.querySelector('input[name=dv-ref]:checked');if(!c){err.textContent='Choisissez un pack.';return;}
+      base.ref=c.value;base.quantite=$('dv-qte').value;envoi=Promise.resolve(['pack',base]);}
+    else{base.message=$('dv-msg').value.trim();var fic=$('dv-fic').files[0];
+      if(!base.message&&!fic){err.textContent='Écrivez votre liste ou joignez un fichier.';return;}
+      envoi=lireFichier(fic).then(function(x){if(x)base.fichier=x;return ['liste',base];});}
+    btn.disabled=true;btn.textContent='Envoi…';
+    envoi.then(function(a){return fetch(API+'/devis-en-ligne/'+a[0],{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(a[1])})})
+    .then(function(r){return r.json().then(function(j){if(!r.ok)throw j.erreur||'Erreur';return j;})})
+    .then(function(j){f.style.display='none';document.querySelector('.dv-tabs').style.display='none';$('dv-ok').style.display='block';
+      if(mode==='pack'){$('dv-ok-t').textContent='Votre devis '+j.numero+' est prêt';$('dv-ok-p').textContent='Montant : '+fcfa(j.total_ttc)+' TTC. Notre équipe vous appelle pour confirmer et fixer la visite.';$('dv-pdf').href=ORIGINE+j.pdf;$('dv-pdf').style.display='';}
+      else{$('dv-ok-t').textContent='Demande bien reçue';$('dv-ok-p').textContent='Nous préparons votre devis PUNCHA TEC et vous l’envoyons sur WhatsApp'+(base.email?' et par e-mail':'')+', en général sous 24 h ouvrées.';$('dv-pdf').style.display='none';}})
+    .catch(function(m){err.textContent=typeof m==='string'?m:'Envoi impossible. Réessayez ou écrivez-nous sur WhatsApp au +227 96 37 38 38.';})
+    .then(function(){btn.disabled=false;btn.textContent=mode==='pack'?'Recevoir mon devis PDF':'Envoyer ma demande de devis';});});
+  $('dv-autre').onclick=function(){f.reset();f.style.display='';document.querySelector('.dv-tabs').style.display='';$('dv-ok').style.display='none';};
 })();
 </script>
 </body>
