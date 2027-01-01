@@ -782,7 +782,8 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
           <div class="field"><label for="dv-nom">Nom ou société <i>*</i></label><input id="dv-nom" autocomplete="name" placeholder="Votre nom ou votre société" required></div>
           <div class="field"><label for="dv-tel">Téléphone / WhatsApp <i>*</i></label><input id="dv-tel" type="tel" autocomplete="tel" placeholder="+227 ..." required></div>
           <div class="field"><label for="dv-quartier">Quartier / ville</label><input id="dv-quartier" placeholder="Ex. Koira Kano, Niamey"></div>
-          <div class="field"><label for="dv-mail">E-mail</label><input id="dv-mail" type="email" autocomplete="email" placeholder="Facultatif"></div>
+          <div class="field"><label for="dv-recep">Recevoir mon devis par <i>*</i></label><select id="dv-recep"><option value="WhatsApp">WhatsApp</option><option value="E-mail">E-mail</option></select></div>
+          <div class="field"><label for="dv-mail">E-mail <span id="dv-mail-req"></span></label><input id="dv-mail" type="email" autocomplete="email" placeholder="Facultatif"></div>
           <div class="field full" style="position:absolute;left:-9999px" aria-hidden="true"><label for="dv-site">Site</label><input id="dv-site" tabindex="-1" autocomplete="off"></div>
         </div>
         <div class="form-msg" id="dv-err" role="alert"></div>
@@ -1052,18 +1053,20 @@ footer{background:rgba(2,5,12,.92);border-top:1px solid var(--line)}
     if(file.size>5*1024*1024)return ko('Le fichier doit faire moins de 5 Mo.');
     var r=new FileReader();r.onload=function(){ok({nom:file.name,type:file.type,base64:String(r.result).split(',')[1]})};r.onerror=function(){ko('Fichier illisible.')};r.readAsDataURL(file);});}
   f.addEventListener('submit',function(e){e.preventDefault();
-    var err=$('dv-err'),btn=$('dv-envoi'),d={nom:$('dv-nom').value.trim(),tel:$('dv-tel').value.trim(),quartier:$('dv-quartier').value.trim(),email:$('dv-mail').value.trim(),site:$('dv-site').value,message:$('dv-msg').value.trim()};
+    var err=$('dv-err'),btn=$('dv-envoi'),d={nom:$('dv-nom').value.trim(),tel:$('dv-tel').value.trim(),quartier:$('dv-quartier').value.trim(),email:$('dv-mail').value.trim(),site:$('dv-site').value,message:$('dv-msg').value.trim(),reception:$('dv-recep').value};
     err.textContent='';
     var fic=$('dv-fic').files[0];
     if(!d.message&&!fic){err.textContent='Écrivez votre besoin ou joignez un fichier.';return;}
     if(!d.nom||d.tel.replace(/\D/g,'').length<8){err.textContent='Indiquez votre nom et un numéro de téléphone valide.';return;}
+    if(d.reception==='E-mail'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){err.textContent='Indiquez votre adresse e-mail pour recevoir le devis.';return;}
     btn.disabled=true;btn.textContent='Envoi…';
     lireFichier(fic).then(function(x){if(x)d.fichier=x;return fetch(API+'/devis-en-ligne/liste',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})})
     .then(function(r){return r.json().then(function(j){if(!r.ok)throw j.erreur||'Erreur';return j;})})
     .then(function(){f.style.display='none';$('dv-ok').style.display='block';
-      $('dv-ok-p').textContent='Nous préparons votre devis PUNCHA TEC et vous l’envoyons sur WhatsApp'+(d.email?' et par e-mail':'')+', en général sous 24 h ouvrées.';})
+      $('dv-ok-p').textContent='Nous préparons votre devis PUNCHA TEC et vous l’envoyons '+(d.reception==='E-mail'?'par e-mail':'sur WhatsApp')+', en général sous 24 h ouvrées.';})
     .catch(function(m){err.textContent=typeof m==='string'?m:'Envoi impossible. Réessayez ou écrivez-nous sur WhatsApp au +227 96 37 38 38.';})
     .then(function(){btn.disabled=false;btn.textContent='Envoyer ma demande de devis';});});
+  $('dv-recep').onchange=function(){var m=this.value==='E-mail';$('dv-mail-req').innerHTML=m?'<i>*</i>':'';$('dv-mail').placeholder=m?'vous@exemple.com':'Facultatif';};
   $('dv-autre').onclick=function(){f.reset();f.style.display='';$('dv-ok').style.display='none';};
 })();
 </script>
